@@ -98,8 +98,9 @@ function App() {
         <Route path="/staff-notifications" element={<StaffNotification />} />
 
       </Routes>
-
-    </BrowserRouter>
+        </div>
+      </BrowserRouter>
+    </div>
   );
 }
 
