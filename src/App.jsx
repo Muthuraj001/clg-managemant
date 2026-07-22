@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -20,14 +21,45 @@ import StudentMarks from "./pages/StudentMarks";
 import StudentFees from "./pages/StudentFees";
 import StudentNotifications from "./pages/StudentNotifications";
 
+function ThemeToggle({ theme, setTheme }) {
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      className="fixed top-4 right-4 z-50 rounded-full border border-slate-300 bg-white/90 px-4 py-2 text-sm font-semibold text-slate-900 shadow-lg backdrop-blur transition duration-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+    >
+      {theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode"}
+    </button>
+  );
+}
 
 function App() {
+  const [theme, setTheme] = useState("light");
+
+  useEffect(() => {
+    const storedTheme = window.localStorage.getItem("theme");
+    if (storedTheme === "dark" || storedTheme === "light") {
+      setTheme(storedTheme);
+    } else {
+      setTheme(
+        window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    window.localStorage.setItem("theme", theme);
+  }, [theme]);
+
   return (
-    <BrowserRouter>
+    <div className={theme === "dark" ? "dark min-h-screen bg-slate-950 text-slate-100" : "min-h-screen bg-slate-50 text-slate-900"}>
+      <BrowserRouter>
+        <div className="relative">
+          <ThemeToggle theme={theme} setTheme={setTheme} />
+          <Routes>
 
-      <Routes>
-
-        <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home />} />
 
         <Route path="/login" element={<Login />} />
 
